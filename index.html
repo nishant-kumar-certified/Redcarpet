@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f6f5f0">
+    <title>Marginalia — thoughtful notes, made easy</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="app.js" defer></script>
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar">
+        <a class="brand" href="#" aria-label="Marginalia home">
+          <span class="brand-mark" aria-hidden="true">m.</span>
+          <span>marginalia<span class="brand-period">.</span></span>
+        </a>
+
+        <button class="new-note-button" id="new-note-button" type="button">
+          <span aria-hidden="true">＋</span> New notes
+          <span class="shortcut">⌘ ↵</span>
+        </button>
+
+        <div class="sidebar-label">YOUR LIBRARY <span id="note-count">0</span></div>
+        <nav class="notes-list" id="notes-list" aria-label="Saved notes">
+          <p class="empty-library">Your saved notes will appear here.</p>
+        </nav>
+
+        <div class="sidebar-bottom">
+          <div class="privacy-note">
+            <span class="privacy-icon" aria-hidden="true">◉</span>
+            <div><strong>Your work stays yours</strong><span>Notes are saved in this browser.</span></div>
+          </div>
+          <a class="sidebar-link" href="https://aistudio.google.com/app/apikey" target="_blank" rel="noreferrer">
+            Get a Gemini API key <span aria-hidden="true">↗</span>
+          </a>
+        </div>
+      </aside>
+
+      <main class="main-content">
+        <header class="topbar">
+          <div class="breadcrumb"><span>Workspace</span><span class="breadcrumb-slash">/</span><strong>New notes</strong></div>
+          <div class="topbar-right">
+            <span class="model-badge"><span class="status-dot"></span> Gemini ready</span>
+            <button class="key-button" id="open-key-button" type="button"><span aria-hidden="true">⌘</span> API key</button>
+          </div>
+        </header>
+
+        <section class="workspace">
+          <div class="intro">
+            <div class="eyebrow"><span class="eyebrow-line"></span> A LITTLE CLARITY, ON DEMAND</div>
+            <h1>Make sense of<br>what you’re <em>learning.</em></h1>
+            <p class="intro-copy">Drop in a lecture, chapter, or messy brain dump.<br>Get back notes worth keeping.</p>
+          </div>
+
+          <form id="notes-form" class="generator-card">
+            <div class="card-heading">
+              <div class="step-number">01</div>
+              <div><h2>Start with your source</h2><p>Paste text, class notes, or a transcript to get started.</p></div>
+            </div>
+            <label class="sr-only" for="source-text">Your source material</label>
+            <textarea id="source-text" name="source" placeholder="Paste your material here…&#10;&#10;A lecture transcript, a chapter excerpt, rough notes — anything you want to understand better." required></textarea>
+            <div class="input-footer">
+              <span id="word-count">0 words</span>
+              <button class="text-button" id="clear-source-button" type="button">Clear text</button>
+            </div>
+
+            <div class="options-row">
+              <div class="option-field">
+                <label for="format-select">FORMAT</label>
+                <div class="select-wrap">
+                  <select id="format-select">
+                    <option value="study">Study notes</option>
+                    <option value="outline">Structured outline</option>
+                    <option value="flashcards">Flashcards</option>
+                    <option value="summary">Quick summary</option>
+                  </select>
+                  <span aria-hidden="true">⌄</span>
+                </div>
+              </div>
+              <div class="option-field">
+                <label for="detail-select">DETAIL</label>
+                <div class="select-wrap">
+                  <select id="detail-select">
+                    <option value="balanced">Balanced</option>
+                    <option value="concise">Concise</option>
+                    <option value="thorough">In-depth</option>
+                  </select>
+                  <span aria-hidden="true">⌄</span>
+                </div>
+              </div>
+              <div class="option-field topic-field">
+                <label for="topic-input">SUBJECT <span>(OPTIONAL)</span></label>
+                <input id="topic-input" type="text" placeholder="e.g. Cell biology">
+              </div>
+            </div>
+            <div class="form-footer">
+              <span class="secure-caption"><span aria-hidden="true">♧</span> Your text is sent to Google Gemini to generate notes.</span>
+              <button class="generate-button" id="generate-button" type="submit">
+                <span class="button-label">Generate notes</span><span class="button-arrow" aria-hidden="true">↗</span>
+              </button>
+            </div>
+            <p class="form-error" id="form-error" role="alert" hidden></p>
+          </form>
+
+          <section class="result-card" id="result-card" aria-labelledby="result-title" hidden>
+            <div class="result-topline">
+              <div>
+                <div class="eyebrow"><span class="eyebrow-line"></span> YOUR NOTES</div>
+                <h2 id="result-title">A clearer way through.</h2>
+              </div>
+              <div class="result-actions">
+                <button class="action-button" id="copy-button" type="button"><span aria-hidden="true">▢</span> Copy</button>
+                <button class="action-button" id="download-button" type="button"><span aria-hidden="true">↓</span> Export</button>
+                <button class="save-button" id="save-button" type="button">Save notes</button>
+              </div>
+            </div>
+            <div class="result-content" id="result-content" tabindex="0" aria-live="polite"></div>
+          </section>
+          <div class="footer-note"><span>MADE FOR THE MOMENTS WHEN IT FINALLY CLICKS.</span><span>POWERED BY GEMINI</span></div>
+        </section>
+      </main>
+    </div>
+
+    <dialog class="key-dialog" id="key-dialog" aria-labelledby="key-dialog-title">
+      <form method="dialog" class="dialog-close-form"><button class="dialog-close" aria-label="Close dialog">×</button></form>
+      <div class="dialog-icon" aria-hidden="true">⌘</div>
+      <div class="eyebrow"><span class="eyebrow-line"></span> ONE-TIME SETUP</div>
+      <h2 id="key-dialog-title">Connect your Gemini key.</h2>
+      <p class="dialog-copy">Add your free Google AI Studio API key to generate notes. It stays in this browser tab’s session and is never saved with your notes.</p>
+      <label class="key-label" for="api-key-input">GEMINI API KEY</label>
+      <div class="key-input-wrap">
+        <input id="api-key-input" type="password" placeholder="Paste your API key" autocomplete="off" spellcheck="false">
+        <button id="toggle-key-visibility" type="button" aria-label="Show API key">Show</button>
+      </div>
+      <p class="key-error" id="key-error" role="alert" hidden></p>
+      <button class="generate-button key-save-button" id="save-key-button" type="button">Save for this session <span class="button-arrow" aria-hidden="true">↗</span></button>
+      <p class="key-footnote">For your safety, use an API key restricted to the Gemini API. <a href="https://aistudio.google.com/app/apikey" target="_blank" rel="noreferrer">Manage keys ↗</a></p>
+    </dialog>
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  </body>
+</html>
